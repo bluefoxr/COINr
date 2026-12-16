@@ -841,7 +841,7 @@ outrankMatrix <- function(X, w = NULL){
 
 #' Copeland scores
 #'
-#' Aggregates a data frame of indicator values into a single column using the Copeland method.
+#' Aggregates a *data frame* of indicator values into a single column using the Copeland method.
 #' This function calls `outrankMatrix()`.
 #'
 #' The outranking matrix is transformed as follows:
@@ -851,11 +851,12 @@ outrankMatrix <- function(X, w = NULL){
 #' * values == 0.5 are replaced by 0
 #' * the diagonal of the matrix is all zeros
 #'
-#' The Copeland scores are calculated as the row sums of this transformed matrix.
+#' The Copeland scores are calculated as the row sums of this transformed matrix. Note that if you
+#' use this function through `Aggregate()` you have to set `by_df = TRUE`.
 #'
 #' This function replaces the now-defunct `copeland()` from COINr < v1.0.
 #'
-#' @param X A numeric data frame or matrix of indicator data, with observations as rows and indicators
+#' @param x A numeric data frame or matrix of indicator data, with observations as rows and indicators
 #' as columns. No other columns should be present (e.g. label columns).
 #' @param w A numeric vector of weights, which should have length equal to `ncol(X)`. Weights are relative
 #' and will be re-scaled to sum to 1. If `w` is not specified, defaults to equal weights.
@@ -870,10 +871,10 @@ outrankMatrix <- function(X, w = NULL){
 #' @return Numeric vector of Copeland scores.
 #'
 #' @export
-a_copeland <- function(X, w = NULL){
+a_copeland <- function(x, w = NULL){
 
   # get outranking matrix
-  orm <- outrankMatrix(X, w)$OutRankMatrix
+  orm <- outrankMatrix(x, w)$OutRankMatrix
 
   orm[orm > 0.5] <- 1
   orm[orm < 0.5] <- -1
