@@ -56,3 +56,38 @@ test_that("change_ind", {
   expect_setequal(names(idata), setdiff(icodes, c("Forest")))
 
 })
+
+test_that("partial Regen and remove_elements work downstream of global purse steps", {
+  purse <- build_example_purse(quietly = TRUE)
+  coin <- purse$coin[[1]]
+
+  # Full regen and upstream partial regen must still error
+  expect_error(Regen(coin))
+  expect_error(Regen(coin, from = "Treat"))
+
+  # Downstream partial regen succeeds and preserves results
+  coin2 <- Regen(coin, from = "Aggregate", quietly = TRUE)
+  expect_equal(coin2$Data$Aggregated, coin$Data$Aggregated)
+  expect_false(coin2$Log$can_regen)
+
+  # remove_elements works on a coin extracted from a globally normalised purse
+  l_rem <- remove_elements(coin, Level = 3, dset = "Aggregated", iCode = "Index", quietly = TRUE)
+  expect_true(is.list(l_rem))
+  expect_true("MeanAbsDiff" %in% names(l_rem))
+
+  # Purse-level downstream regen also works
+  purse2 <- Regen(purse, from = "Aggregate", quietly = TRUE)
+  expect_equal(purse2$coin[[1]]$Data$Aggregated, purse$coin[[1]]$Data$Aggregated)
+})
+
+test_that("multiple global purse steps advance the non-regenerable barrier", {
+  purse <- build_example_purse(up_to = "new_coin", quietly = TRUE)
+  purse <- Impute(purse, dset = "Raw", f_i = "impute_panel")
+  purse <- Treat(purse, dset = "Imputed")
+  purse <- Normalise(purse, dset = "Treated", global = TRUE)
+  purse <- Aggregate(purse, dset = "Normalised")
+
+  coin <- purse$coin[[1]]
+  expect_error(Regen(coin, from = "Treat"))
+  expect_no_error(Regen(coin, from = "Aggregate", quietly = TRUE))
+})
