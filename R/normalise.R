@@ -82,6 +82,7 @@ Normalise.purse <- function(x, dset, global_specs = NULL, indiv_specs = NULL,
 
       # also write to log - we signal that coin can't be regenerated any more
       coin$Log$can_regen <- FALSE
+      coin$Log$message <- NULL
       coin$Log$message <- "Coin was normalised inside a purse with global = TRUE. Cannot be regenerated."
 
       coin

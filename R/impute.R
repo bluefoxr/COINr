@@ -89,6 +89,7 @@ Impute.purse <- function(x, dset, f_i = NULL, f_i_para = NULL, impute_by = "colu
 
         # also write to log - we signal that coin can't be regenerated any more
         coin$Log$can_regen <- FALSE
+        coin$Log$message <- NULL
         coin$Log$message <- "Coin was imputed inside a purse with using panel imputation. Cannot be regenerated."
 
         coin

@@ -99,6 +99,7 @@ Custom.purse <- function(x, dset, f_cust, f_cust_para = NULL, global = FALSE,
 
       # also write to log - we signal that coin can't be regenerated any more
       coin$Log$can_regen <- FALSE
+      coin$Log$message <- NULL
       coin$Log$message <- "Coin was subject to a custom operation inside a purse with global = TRUE. Cannot be regenerated."
 
       coin
