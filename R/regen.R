@@ -99,16 +99,28 @@ Regen.coin <- function(x, from = NULL, quietly = TRUE, ...){
 
   # the full list of function arguments, for each build_ function
   f_logs <- coin$Log
-  f_names <- names(f_logs)
+  f_names_all <- names(f_logs)
+
+  # remove non-function metadata entries from runnable function names
+  f_names <- setdiff(f_names_all, c("can_regen", "message"))
 
   # check if can regenerate
   stopifnot(!is.null(f_logs$can_regen))
   if(!f_logs$can_regen){
-    stop("Cannot regenerate coin. This may be because it has been normalised with global = TRUE, or
-         it has been converted from an older COIN class.")
+    if(is.null(from)){
+      stop("Cannot regenerate coin. This may be because it has been normalised with global = TRUE, or it has been converted from an older COIN class.")
+    }
+    if(from %nin% f_names){
+      stop("Function name specified by 'from' is not found in the coin log.")
+    }
+    # allow partial regen only if 'from' is strictly after the latest non-regenerable barrier
+    i_block <- which(f_names_all == "message")
+    i_from <- which(f_names_all == from)
+    if(length(i_block) == 0 || i_from <= max(i_block)){
+      stop("Cannot regenerate coin from '", from, "' because a non-regenerable operation occurred at or after this step.")
+    }
   }
-  # remove can_regen from here
-  f_names <- setdiff(f_names, "can_regen")
+
   f_logs <- f_logs[f_names]
 
   # here we exclude any function names that are before "from", if it is specified
