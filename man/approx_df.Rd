@@ -12,10 +12,10 @@ approx_df(Y, tt, tt_est = NULL, ...)
 \item{tt}{A time vector with length equal to \code{nrow(Y)}, indexing the rows in \code{Y}.}
 
 \item{tt_est}{A time vector of points to interpolate in \code{Y}. If \code{NULL}, will attempt to interpolate all
-points in \code{Y} (you may need to adjust the \code{rule} argument of \code{\link[stats:approxfun]{stats::approx()}} here). Note that points not
+points in \code{Y} (you may need to adjust the \code{rule} argument of \code{\link[stats:approx]{stats::approx()}} here). Note that points not
 specified in \code{tt_est} will not be interpolated. \code{tt_est} does not need to be a subset of \code{tt}.}
 
-\item{...}{Further arguments to pass to \code{\link[stats:approxfun]{stats::approx()}} other than \code{x}, \code{y} and \code{xout}.}
+\item{...}{Further arguments to pass to \code{\link[stats:approx]{stats::approx()}} other than \code{x}, \code{y} and \code{xout}.}
 }
 \value{
 A list with:
@@ -32,11 +32,11 @@ specified by the vector \code{tt_est}. If \code{tt_est} is not in \code{tt}, wil
 corresponding to these interpolated points.
 }
 \details{
-This is a wrapper for \code{\link[stats:approxfun]{stats::approx()}}, with some differences. In the first place, \code{\link[stats:approxfun]{stats::approx()}} is
+This is a wrapper for \code{\link[stats:approx]{stats::approx()}}, with some differences. In the first place, \code{\link[stats:approx]{stats::approx()}} is
 applied to each column of \code{Y}, using \code{tt} each time as the corresponding time vector indexing \code{Y}. Interpolated
 values are generated at points specified in \code{tt_est} but these are appended to the existing data (whereas
-\code{\link[stats:approxfun]{stats::approx()}} will only return the interpolated points and nothing else). Further arguments to
-\code{\link[stats:approxfun]{stats::approx()}} can be passed using the \code{...} argument.
+\code{\link[stats:approx]{stats::approx()}} will only return the interpolated points and nothing else). Further arguments to
+\code{\link[stats:approx]{stats::approx()}} can be passed using the \code{...} argument.
 }
 \examples{
 # a time vector
