@@ -38,7 +38,7 @@ Data can also be imported directly into COINr from the [COIN
 Tool](https://knowledge4policy.ec.europa.eu/composite-indicators/coin-tool_en)
 which is an Excel-based tool for building and analysing composite
 indicators, similar in fact to COINr[^1]. With the
-[`import_coin_tool()`](https://bluefoxr.github.io/COINr/reference/import_COIN_tool.md)
+[`import_coin_tool()`](https://bluefoxr.github.io/COINr/reference/import_coin_tool.md)
 function you can import data directly from the COIN Tool to cross check
 or extend your analysis in COINr.
 

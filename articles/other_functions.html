@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">COINr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,14 +111,14 @@ R (let’s face it, that’s most people).</p>
 Tool</a> which is an Excel-based tool for building and analysing
 composite indicators, similar in fact to COINr<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;Full disclosure, I was also involved in the development
 of the COIN Tool&lt;/p&gt;"><sup>1</sup></a>. With the
-<code><a href="../reference/import_COIN_tool.html">import_coin_tool()</a></code> function you can import data directly
+<code><a href="../reference/import_coin_tool.html">import_coin_tool()</a></code> function you can import data directly
 from the COIN Tool to cross check or extend your analysis in COINr.</p>
 <p>To demonstrate, we can take the example version of the COIN Tool,
 which you can download <a href="https://composite-indicators.jrc.ec.europa.eu/sites/default/files/COIN_Tool_v1_LITE_exampledata.xlsm" class="external-link">here</a>.
 Then it’s as simple as running:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># make sure file is in working directory!</span></span>
-<span><span class="va">coin_import</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_COIN_tool.html">import_coin_tool</a></span><span class="op">(</span><span class="st">"COIN_Tool_v1_LITE_exampledata.xlsm"</span>,</span>
+<span><span class="va">coin_import</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_coin_tool.html">import_coin_tool</a></span><span class="op">(</span><span class="st">"COIN_Tool_v1_LITE_exampledata.xlsm"</span>,</span>
 <span>                                makecodes <span class="op">=</span> <span class="cn">TRUE</span>, out2 <span class="op">=</span> <span class="st">"coin"</span><span class="op">)</span></span></code></pre></div>
 <p>This will directly generate a coin from the COIN Tool.</p>
 </div>

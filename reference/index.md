@@ -106,7 +106,7 @@ Adjust coins, regenerate them and compare alternative versions
 
 Helper functions to take care of common tasks
 
-- [`import_coin_tool()`](https://bluefoxr.github.io/COINr/reference/import_COIN_tool.md)
+- [`import_coin_tool()`](https://bluefoxr.github.io/COINr/reference/import_coin_tool.md)
   : Import data directly from COIN Tool
 - [`COIN_to_coin()`](https://bluefoxr.github.io/COINr/reference/COIN_to_coin.md)
   : Convert a COIN to a coin
@@ -254,7 +254,7 @@ functions
   : Outranking matrix
 - [`prc_change()`](https://bluefoxr.github.io/COINr/reference/prc_change.md)
   : Percentage change of time series
-- [`print(`*`<coin>`*`)`](https://bluefoxr.github.io/COINr/reference/print.COIN.md)
+- [`print(`*`<coin>`*`)`](https://bluefoxr.github.io/COINr/reference/print.coin.md)
   : Print coin
 - [`print(`*`<purse>`*`)`](https://bluefoxr.github.io/COINr/reference/print.purse.md)
   : Print purse

@@ -36,7 +36,7 @@ v1.0.
 
 ## See also
 
-- [`import_coin_tool()`](https://bluefoxr.github.io/COINr/reference/import_COIN_tool.md)
+- [`import_coin_tool()`](https://bluefoxr.github.io/COINr/reference/import_coin_tool.md)
   Import data from the COIN Tool (Excel).
 
 ## Examples

@@ -128,7 +128,7 @@ categories
 
 | Function | Description |
 |:---|:---|
-| [`import_coin_tool()`](https://bluefoxr.github.io/COINr/reference/import_COIN_tool.md) | Import data and metadata from the COIN Tool |
+| [`import_coin_tool()`](https://bluefoxr.github.io/COINr/reference/import_coin_tool.md) | Import data and metadata from the COIN Tool |
 | [`COIN_to_coin()`](https://bluefoxr.github.io/COINr/reference/COIN_to_coin.md) | Convert an older “COIN” class object to a newer “coin” class object |
 | [`build_example_coin()`](https://bluefoxr.github.io/COINr/reference/build_example_coin.md) | Build the example coin using built-in example data |
 | [`build_example_purse()`](https://bluefoxr.github.io/COINr/reference/build_example_purse.md) | Build the example purse using built-in example data |

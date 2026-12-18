@@ -1,5 +1,10 @@
 # Changelog
 
+## COINr 1.1.15
+
+- Support for partial regeneration of coins extracted from purses
+- Minor bug fixes/improvements
+
 ## COINr 1.1.14
 
 CRAN release: 2024-05-21
