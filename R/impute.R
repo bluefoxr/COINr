@@ -87,9 +87,10 @@ Impute.purse <- function(x, dset, f_i = NULL, f_i_para = NULL, impute_by = "colu
         # write dset first
         coin <- write_dset(coin, iData_write, dset = write_to)
 
-        # also write to log - we signal that coin can't be regenerated any more
+        # also write to log - signal that full regen is blocked at this global step
         coin$Log$can_regen <- FALSE
-        coin$Log$message <- "Coin was imputed inside a purse with using panel imputation. Cannot be regenerated."
+        coin$Log$GLOBAL_STEP_NO_REGEN <- NULL
+        coin$Log$GLOBAL_STEP_NO_REGEN <- "Coin was imputed inside a purse using panel imputation (impute_panel). Regen() only works with 'from' set to a step below this line."
 
         coin
       })

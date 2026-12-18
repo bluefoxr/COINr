@@ -97,9 +97,10 @@ Custom.purse <- function(x, dset, f_cust, f_cust_para = NULL, global = FALSE,
       # write dset first
       coin <- write_dset(coin, iData_write, dset = write_to)
 
-      # also write to log - we signal that coin can't be regenerated any more
+      # also write to log - signal that full regen is blocked at this global step
       coin$Log$can_regen <- FALSE
-      coin$Log$message <- "Coin was subject to a custom operation inside a purse with global = TRUE. Cannot be regenerated."
+      coin$Log$GLOBAL_STEP_NO_REGEN <- NULL
+      coin$Log$GLOBAL_STEP_NO_REGEN <- "Coin was subject to a custom operation inside a purse with global = TRUE. Regen() only works with 'from' set to a step below this line."
 
       coin
     })

@@ -73,6 +73,10 @@ remove_elements <- function(coin, Level, dset, iCode, quietly = FALSE){
 
   ##----- Get weights ----
 
+  if(is.null(coin$Log$Aggregate)){
+    stop("You have not yet aggregated your data. This needs to be done first.")
+  }
+
   # this function uses setting weights to zero to remove things. In order to do this, we need the weights that were used to aggregate
   # Find which weights were used
   w_used <- coin$Log$Aggregate$w
@@ -133,7 +137,7 @@ remove_elements <- function(coin, Level, dset, iCode, quietly = FALSE){
     COIN2$Log$Aggregate$w <- "Removed1"
 
     # regenerate
-    COIN2 <- Regen(COIN2, quietly = TRUE)
+    COIN2 <- Regen(COIN2, quietly = TRUE, from = "Aggregate")
 
     # Extract the output of interest and add to Scores df
     newscores <- get_data(COIN2, dset = dset, iCodes = iCode)

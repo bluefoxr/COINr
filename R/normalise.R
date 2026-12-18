@@ -80,9 +80,10 @@ Normalise.purse <- function(x, dset, global_specs = NULL, indiv_specs = NULL,
       # write dset first
       coin <- write_dset(coin, iDatas_n_l[[which(names(iDatas_n_l) == tt)]], dset = write_to)
 
-      # also write to log - we signal that coin can't be regenerated any more
+      # also write to log - signal that full regen is blocked at this global step
       coin$Log$can_regen <- FALSE
-      coin$Log$message <- "Coin was normalised inside a purse with global = TRUE. Cannot be regenerated."
+      coin$Log$GLOBAL_STEP_NO_REGEN <- NULL
+      coin$Log$GLOBAL_STEP_NO_REGEN <- "Coin was normalised inside a purse with global = TRUE. Regen() only works with 'from' set to a step below this line."
 
       coin
     })

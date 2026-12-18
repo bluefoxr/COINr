@@ -99,16 +99,46 @@ Regen.coin <- function(x, from = NULL, quietly = TRUE, ...){
 
   # the full list of function arguments, for each build_ function
   f_logs <- coin$Log
-  f_names <- names(f_logs)
+  f_names_all <- names(f_logs)
+
+  # remove non-function metadata entries from runnable function names
+  f_names <- setdiff(f_names_all, c("can_regen", "message", "GLOBAL_STEP_NO_REGEN"))
 
   # check if can regenerate
   stopifnot(!is.null(f_logs$can_regen))
   if(!f_logs$can_regen){
-    stop("Cannot regenerate coin. This may be because it has been normalised with global = TRUE, or
-         it has been converted from an older COIN class.")
+    i_block <- which(f_names_all == "GLOBAL_STEP_NO_REGEN")
+    if(length(i_block) == 0){
+      if(!is.null(f_logs$message)){
+        stop(f_logs$message)
+      } else {
+        stop("Cannot regenerate coin because can_regen is FALSE.")
+      }
+    }
+    last_block <- max(i_block)
+    if(last_block < length(f_names_all)){
+      valid_from <- intersect(f_names_all[(last_block + 1):length(f_names_all)], f_names)
+    } else {
+      valid_from <- character(0)
+    }
+    if(is.null(from) || length(from) != 1 || from %nin% valid_from){
+      if(length(valid_from) == 0){
+        stop(
+          "Cannot regenerate coin because a global purse operation occurred and no downstream steps are available for partial regeneration. ",
+          f_logs$GLOBAL_STEP_NO_REGEN
+        )
+      } else {
+        opts <- paste0('from = "', valid_from, '"', collapse = ", ")
+        stop(
+          "Cannot regenerate coin",
+          if(!is.null(from)) paste0(" from '", paste(from, collapse = ", "), "'") else "",
+          " because a global purse operation occurred. ",
+          "Partial regeneration is only available with: ", opts, "."
+        )
+      }
+    }
   }
-  # remove can_regen from here
-  f_names <- setdiff(f_names, "can_regen")
+
   f_logs <- f_logs[f_names]
 
   # here we exclude any function names that are before "from", if it is specified
