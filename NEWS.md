@@ -1,3 +1,8 @@
+# COINr 1.1.15
+
+- Support for partial regeneration of coins extracted from purses
+- Minor bug fixes/improvements
+
 # COINr 1.1.14
 
 - Minor bug fixes: spaces in uCodes, issue exporting 2-level composite indicators to Excel
