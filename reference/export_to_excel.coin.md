@@ -57,7 +57,7 @@ export_to_excel(coin, fname = paste0(tempdir(), "\\ASEM_results.xlsx"))
 
 # spreadsheet is at:
 print(paste0(tempdir(), "\\ASEM_results.xlsx"))
-#> [1] "/tmp/Rtmp28jMf9\\ASEM_results.xlsx"
+#> [1] "/tmp/Rtmp6EW861\\ASEM_results.xlsx"
 
 # now delete temporary file to keep things tidy in testing
 unlink(paste0(tempdir(),"\\ASEM_results.xlsx"))
