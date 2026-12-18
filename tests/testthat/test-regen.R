@@ -61,9 +61,13 @@ test_that("partial Regen and remove_elements work downstream of global purse ste
   purse <- build_example_purse(quietly = TRUE)
   coin <- purse$coin[[1]]
 
-  # Full regen and upstream partial regen must still error
-  expect_error(Regen(coin))
-  expect_error(Regen(coin, from = "Treat"))
+  # GLOBAL_STEP_NO_REGEN marker is recorded and can_regen remains logical FALSE
+  expect_false(coin$Log$can_regen)
+  expect_true("GLOBAL_STEP_NO_REGEN" %in% names(coin$Log))
+
+  # Full regen and upstream partial regen must error and list valid downstream options
+  expect_error(Regen(coin), 'from = "Aggregate"')
+  expect_error(Regen(coin, from = "Treat"), 'from = "Aggregate"')
 
   # Downstream partial regen succeeds and preserves results
   coin2 <- Regen(coin, from = "Aggregate", quietly = TRUE)
@@ -78,6 +82,10 @@ test_that("partial Regen and remove_elements work downstream of global purse ste
   # Purse-level downstream regen also works
   purse2 <- Regen(purse, from = "Aggregate", quietly = TRUE)
   expect_equal(purse2$coin[[1]]$Data$Aggregated, purse$coin[[1]]$Data$Aggregated)
+
+  # When no downstream steps exist after the global barrier, error explains none are available
+  purse_no_agg <- build_example_purse(up_to = "Normalise", quietly = TRUE)
+  expect_error(Regen(purse_no_agg$coin[[1]]), "no downstream steps are available")
 })
 
 test_that("multiple global purse steps advance the non-regenerable barrier", {
@@ -88,6 +96,19 @@ test_that("multiple global purse steps advance the non-regenerable barrier", {
   purse <- Aggregate(purse, dset = "Normalised")
 
   coin <- purse$coin[[1]]
-  expect_error(Regen(coin, from = "Treat"))
+  log_names <- names(coin$Log)
+  expect_gt(which(log_names == "GLOBAL_STEP_NO_REGEN"), which(log_names == "Treat"))
+  expect_lt(which(log_names == "GLOBAL_STEP_NO_REGEN"), which(log_names == "Aggregate"))
+
+  expect_error(Regen(coin, from = "Treat"), 'from = "Aggregate"')
   expect_no_error(Regen(coin, from = "Aggregate", quietly = TRUE))
+})
+
+test_that("coin with can_regen = FALSE and no GLOBAL_STEP_NO_REGEN marker is completely blocked", {
+  coin <- build_example_coin(quietly = TRUE)
+  coin$Log$can_regen <- FALSE
+  coin$Log$message <- "Regeneration has been disabled."
+
+  expect_error(Regen(coin), "Regeneration has been disabled.")
+  expect_error(Regen(coin, from = "Aggregate"), "Regeneration has been disabled.")
 })
