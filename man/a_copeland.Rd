@@ -10,7 +10,7 @@ a_copeland(x, w = NULL)
 \item{x}{A numeric data frame or matrix of indicator data, with observations as rows and indicators
 as columns. No other columns should be present (e.g. label columns).}
 
-\item{w}{A numeric vector of weights, which should have length equal to \code{ncol(X)}. Weights are relative
+\item{w}{A numeric vector of weights, which should have length equal to \code{ncol(x)}. Weights are relative
 and will be re-scaled to sum to 1. If \code{w} is not specified, defaults to equal weights.}
 }
 \value{

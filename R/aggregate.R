@@ -858,7 +858,7 @@ outrankMatrix <- function(X, w = NULL){
 #'
 #' @param x A numeric data frame or matrix of indicator data, with observations as rows and indicators
 #' as columns. No other columns should be present (e.g. label columns).
-#' @param w A numeric vector of weights, which should have length equal to `ncol(X)`. Weights are relative
+#' @param w A numeric vector of weights, which should have length equal to `ncol(x)`. Weights are relative
 #' and will be re-scaled to sum to 1. If `w` is not specified, defaults to equal weights.
 #'
 #' @examples
