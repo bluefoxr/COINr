@@ -4,20 +4,20 @@
 \alias{a_copeland}
 \title{Copeland scores}
 \usage{
-a_copeland(X, w = NULL)
+a_copeland(x, w = NULL)
 }
 \arguments{
-\item{X}{A numeric data frame or matrix of indicator data, with observations as rows and indicators
+\item{x}{A numeric data frame or matrix of indicator data, with observations as rows and indicators
 as columns. No other columns should be present (e.g. label columns).}
 
-\item{w}{A numeric vector of weights, which should have length equal to \code{ncol(X)}. Weights are relative
+\item{w}{A numeric vector of weights, which should have length equal to \code{ncol(x)}. Weights are relative
 and will be re-scaled to sum to 1. If \code{w} is not specified, defaults to equal weights.}
 }
 \value{
 Numeric vector of Copeland scores.
 }
 \description{
-Aggregates a data frame of indicator values into a single column using the Copeland method.
+Aggregates a \emph{data frame} of indicator values into a single column using the Copeland method.
 This function calls \code{outrankMatrix()}.
 }
 \details{
@@ -29,7 +29,8 @@ The outranking matrix is transformed as follows:
 \item the diagonal of the matrix is all zeros
 }
 
-The Copeland scores are calculated as the row sums of this transformed matrix.
+The Copeland scores are calculated as the row sums of this transformed matrix. Note that if you
+use this function through \code{Aggregate()} you have to set \code{by_df = TRUE}.
 
 This function replaces the now-defunct \code{copeland()} from COINr < v1.0.
 }
