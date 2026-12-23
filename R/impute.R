@@ -1113,6 +1113,11 @@ impute_panel <- function(iData, time_col = NULL, unit_col = NULL, cols = NULL, i
   }
 
 
+  # put rows back in the order of the input before writing them over iData_orig: the
+  # "latest" method stacks years in ascending order and the linear methods sort each unit by time
+  iData_imp <- iData_imp[match(paste(iData_orig[[unit_col]], iData_orig[[time_col]], sep = "\t"),
+                               paste(iData_imp[[unit_col]], iData_imp[[time_col]], sep = "\t")), ]
+
   # return iData to its full form if cols was specified
   iData_imp_full <- iData_orig
   iData_imp_full[c(time_col, unit_col, cols)] <- iData_imp[c(time_col, unit_col, cols)]

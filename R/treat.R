@@ -962,7 +962,7 @@ log_GII <- function(x, na.rm = FALSE){
   #x2 <- log( (max(x, na.rm = na.rm)-1)*(x-min(x, na.rm = na.rm))/
          #(max(x, na.rm = na.rm)-min(x, na.rm = na.rm)) + 1 )
 
-  list(x = x,
+  list(x = x1,
        treated = rep("log_GII", length(x)))
 }
 

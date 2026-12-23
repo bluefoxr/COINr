@@ -292,3 +292,15 @@ test_that("sum_by_level", {
   expect_equal(IND_conn, IND_conn_man)
 
 })
+
+test_that("genmean skips NAs", {
+  expect_equal(a_genmean(c(1, 4, NA), c(1, 1, 1), p = 2), sqrt(mean(c(1, 4)^2)))
+})
+
+test_that("outranking with missing data does not depend on row order", {
+  X <- data.frame(x1 = c(1, 0), x2 = c(0, 1), x3 = c(NA, 5))
+  orm <- outrankMatrix(X)$OutRankMatrix
+  expect_equal(orm[1, 2], 0.5)
+  expect_equal(orm[2, 1], 0.5)
+  expect_equal(a_copeland(X), rev(a_copeland(X[2:1, ])))
+})
