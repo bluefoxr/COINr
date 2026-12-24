@@ -740,7 +740,7 @@ a_genmean <- function(x, w = NULL, p){
     # have to set any weights to NA to correspond to NAs in x
     w[is.na(x)] <- NA
 
-    gm <- (sum(w*x^p)/sum(w))^(1/p)
+    gm <- (sum(w*x^p, na.rm = TRUE)/sum(w, na.rm = TRUE))^(1/p)
 
   } else {
     gm <- NA
@@ -796,6 +796,9 @@ outrankMatrix <- function(X, w = NULL){
   # make w sum to 1
   w = w/sum(w, na.rm = TRUE)
 
+  # work with a numeric matrix so rows are plain vectors
+  X <- as.matrix(X)
+
   # prep outranking matrix
   orm <- matrix(NA, nrow = nUnit, ncol = nUnit)
 
@@ -817,11 +820,23 @@ outrankMatrix <- function(X, w = NULL){
         # get jjth row, i.e. the indicator values of unit jj
         rowjj <- X[jj,]
 
+        # only compare on indicators observed for both units
+        both <- !is.na(rowii) & !is.na(rowjj)
+
         # get score. Sum of weights where ii scores higher than jj, and half sum of weights where they are equal
-        orm[ii, jj] <- sum(
-          sum(w[rowii > rowjj], na.rm = TRUE),
-          sum(w[rowii == rowjj], na.rm = TRUE)/2,
-          na.rm = TRUE)
+        score <- sum(w[both & (rowii > rowjj)], na.rm = TRUE) +
+          sum(w[both & (rowii == rowjj)], na.rm = TRUE)/2
+
+        # if there are missing values, use shares of the weight of the indicators compared, so that
+        # orm[jj, ii] = 1 - orm[ii, jj] below is the share where jj beats ii (not the missing weight).
+        # Written as 0.5 + (win - loss)/2 so that equal win and loss weights give exactly 0.5.
+        if(!all(both)){
+          w_both <- sum(w[both], na.rm = TRUE)
+          w_loss <- sum(w[both & (rowii < rowjj)], na.rm = TRUE)
+          w_win <- sum(w[both & (rowii > rowjj)], na.rm = TRUE)
+          score <- if(w_both > 0) 0.5 + (w_win - w_loss)/(2*w_both) else 0.5 # nothing in common: a tie
+        }
+        orm[ii, jj] <- score
 
       }
     }

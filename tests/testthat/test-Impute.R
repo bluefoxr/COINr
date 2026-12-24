@@ -218,3 +218,14 @@ test_that("Warning when NAs found after imputation", {
   expect_no_warning(Impute(coin, dset = "Raw", f_i = "NA_imputer", warn_on_NAs = FALSE))
 
 })
+
+test_that("impute_panel keeps rows aligned when input is not sorted by time", {
+  d <- ASEM_iData_p[order(ASEM_iData_p$uCode, ASEM_iData_p$Time), ]
+  d$LPI[d$uCode == "NZL" & d$Time == 2022] <- NA
+  for(imp_type in c("latest", "linear")){
+    out <- impute_panel(d, cols = "LPI", imp_type = imp_type)$iData_imp
+    expect_equal(out[names(out) != "LPI"], d[names(d) != "LPI"])
+    expect_equal(out$LPI[out$uCode == "NZL" & out$Time == 2022],
+                 d$LPI[d$uCode == "NZL" & d$Time == 2021])
+  }
+})

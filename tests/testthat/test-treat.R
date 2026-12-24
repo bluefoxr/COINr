@@ -91,3 +91,8 @@ test_that("disable_treat", {
   expect_equal(d1, d2)
 
 })
+
+test_that("log_GII returns transformed values", {
+  x <- c(1, 2, 10)
+  expect_equal(log_GII(x)$x, log((max(x) - 1)*(x - min(x))/(max(x) - min(x)) + 1))
+})

@@ -876,10 +876,10 @@ i_median_grp <- function(x, f, skip_f_na = TRUE){
 #' # Copy example panel data
 #' iData_p <- ASEM_iData_p
 #'
-#' # we introduce two NAs: one for NZ in 2022 in LPI indicator
-#' iData_p$LPI[iData_p$uCode == "NZ" & iData_p$Time == 2022] <-  NA
-#' # one for AT, also in 2022, but for Flights indicator
-#' iData_p$Flights[iData_p$uCode == "AT" & iData_p$Time == 2022] <- NA
+#' # we introduce two NAs: one for NZL in 2022 in LPI indicator
+#' iData_p$LPI[iData_p$uCode == "NZL" & iData_p$Time == 2022] <-  NA
+#' # one for AUT, also in 2022, but for Flights indicator
+#' iData_p$Flights[iData_p$uCode == "AUT" & iData_p$Time == 2022] <- NA
 #'
 #' # impute: target only the two columns where NAs introduced
 #' l_imp <- impute_panel(iData_p, cols = c("LPI", "Flights"))
@@ -887,11 +887,11 @@ i_median_grp <- function(x, f, skip_f_na = TRUE){
 #' iData_imp <- l_imp$iData_imp
 #'
 #' # check the output is what we expect: both NAs introduced should now have 2021 values
-#' iData_imp$LPI[iData_imp$uCode == "NZ" & iData_imp$Time == 2022] ==
-#'   ASEM_iData_p$LPI[ASEM_iData_p$uCode == "NZ" & ASEM_iData_p$Time == 2021]
+#' iData_imp$LPI[iData_imp$uCode == "NZL" & iData_imp$Time == 2022] ==
+#'   ASEM_iData_p$LPI[ASEM_iData_p$uCode == "NZL" & ASEM_iData_p$Time == 2021]
 #'
-#' iData_imp$Flights[iData_imp$uCode == "AT" & iData_imp$Time == 2022] ==
-#'   ASEM_iData_p$Flights[ASEM_iData_p$uCode == "AT" & ASEM_iData_p$Time == 2021]
+#' iData_imp$Flights[iData_imp$uCode == "AUT" & iData_imp$Time == 2022] ==
+#'   ASEM_iData_p$Flights[ASEM_iData_p$uCode == "AUT" & ASEM_iData_p$Time == 2021]
 #'
 #' @return A list containing:
 #' * `.$iData_imp`: An `iData` format data frame with missing data imputed using previous time points (where possible).
@@ -1112,6 +1112,11 @@ impute_panel <- function(iData, time_col = NULL, unit_col = NULL, cols = NULL, i
     stop("imp_type must be either 'latest', 'constant', 'linear' or 'linear-constant'.")
   }
 
+
+  # put rows back in the order of the input before writing them over iData_orig: the
+  # "latest" method stacks years in ascending order and the linear methods sort each unit by time
+  iData_imp <- iData_imp[match(paste(iData_orig[[unit_col]], iData_orig[[time_col]], sep = "\t"),
+                               paste(iData_imp[[unit_col]], iData_imp[[time_col]], sep = "\t")), ]
 
   # return iData to its full form if cols was specified
   iData_imp_full <- iData_orig
